@@ -4,7 +4,7 @@
 
 # Download via git for development
 
-`git clone github.com/josefwaller/pycatan`
+`git clone http://github.com/josefwaller/pycatan`
 
 ## To run tests
 
