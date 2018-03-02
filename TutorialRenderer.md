@@ -173,7 +173,7 @@ Finally, let's make them intersecting nicely. Here's an example board:
 In PyCatan, hexes are stored a `row, index`. The above board would be stored as:
 
 row | index | Hex
------------------
+----|-------|----
  0  |   0   |  D
  0  |   1   |  H
  1  |   0   |  F
