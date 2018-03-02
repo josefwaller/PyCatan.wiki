@@ -7,7 +7,7 @@ We are going to render the gameboard in ascii in this tutorial. We'll be using t
 First, let's add some skeleton code for BoardRenderer
 
 `board_renderer.py`
-```
+```python
 from pycatan.board import Board
 from pycatan.game import Game
 from blessings import Terminal
