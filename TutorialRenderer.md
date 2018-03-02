@@ -26,7 +26,7 @@ class BoardRenderer:
 
 Now that we have some structure, let's write a short test at the end of the file so we can see what BoardRenderer will draw.
 
-```
+```python
 if __name__ == "__main__":
 	g = Game()
 	br = BoardRenderer(g.board)
@@ -35,7 +35,7 @@ if __name__ == "__main__":
 
 Now let's make `render_hex` just draw the `position` attribute of each hex
 
-```
+```python
 	def render_hex(self, hex_obj):
 		print(hex_obj.position)
 	# Draw the entire board
@@ -77,7 +77,7 @@ Our hexes are going to look like this:
 
 So let's implement `render_hex`
 
-```
+```python
 def render_hex(self, hex_obj):
 	# the lines needed to draw each hex
 	hex_lines = [
@@ -103,13 +103,13 @@ Now our output should look like this:
 
 Better, but we still don't know what kind of hex it is. So let's add
 
-```
+```python
 from pycatan.hex_type import HexType
 ```
 
 to the top and then add a new method.
 
-```
+```python
 # Get a 1 letter long string representation on a certain hex type
 @staticmethod
 def get_hex_type_string(hex_type):
@@ -132,7 +132,7 @@ def get_hex_type_string(hex_type):
 
 Now we can add this method to `render_hex`
 
-```
+```python
 def render_hex(self, hex_obj):
 	# the lines needed to draw each hex
 	hex_lines = [
@@ -140,7 +140,7 @@ def render_hex(self, hex_obj):
 		"/ %s \\" % BoardRenderer.get_hex_type_string(hex_obj.type),
 		"\\___/"
 	]
-	# draw the lins
+	# draw the lines
 	for line in hex_lines:
 		print(line)
 ```
@@ -184,14 +184,14 @@ row | index | Hex
 
 So let's make a method to get the `x, y` coordinate from a `row, index`.
 
-```
+```python
 # Get the x, y coordinates for a hex from a row and index
 def get_render_coords(self, row, index):
 	# Initial coords
 	x = 0
 	y = 0
 	# Width/Height of each hex
-	# Each row is futher left than the previous, so decrease x based on row
+	# Each row is further left than the previous, so decrease x based on row
 	x -= 4 * row
 	# Each row is also half a hex further down than the previous one
 	y += 1 * row
@@ -205,7 +205,7 @@ def get_render_coords(self, row, index):
 ```
 
 Now let's use that in `render_hex`.
-```
+```python
 def render_hex(self, hex_obj):
 	# the lines needed to draw each hex
 	hex_lines = [
@@ -244,7 +244,7 @@ Now let's run it and see what happens.
 Uh oh, that's not what we were hoping expecting. The problem is that the bottom half of the hexes have to be shifted down their row, so that they make a hexagonal shape.
 Add this to `get_render_coords` right before the `return` statement:
 
-```
+```python
 # If the row is in the bottom half, it should move the hex down and to the left
 length = len(self.board.hexes)
 if row > length / 2:
@@ -273,7 +273,7 @@ Now run it and:
 Success! Now all we need is to add the numbered tokens, which are accessible at `Hex.token_num`.
 In `render_hex`:
 
-```
+```python
 # the lines needed to draw each hex
 hex_lines = [
 	"___",
