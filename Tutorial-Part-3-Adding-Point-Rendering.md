@@ -107,7 +107,7 @@ Run the code and you should see something like:
 
 ```
            ___
-	   ___/P 8\___
+       ___/P 8\___
    ___/F 3\___/D  \___
   /M12\___/P 3\___/W 9\
   \___/W 5\___/H 4\___/
@@ -115,8 +115,8 @@ Run the code and you should see something like:
   \__./H10\___/H 4\___/
   /P11\___/F 5\___/F 6\
   \___/W 2\___/P 8\___/
-	  \___/M 6\___/
-		  \___/
+      \___/M 6\___/
+	  \___/
 ```
 
 Sweet, we now have points. Let's add colors.
