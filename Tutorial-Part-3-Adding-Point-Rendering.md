@@ -130,7 +130,7 @@ print(self.player_colors[owner] + position + "." + self.terminal.normal)
 And there we go. You should now see colored points on your board where there are settlements.
 Let's quickly add road rendering, as it will mostly piggyback off of point rendering.
 
-```
+```python
 # Render a road onto the board
 def render_road(self, road_obj):
     # Position to draw the road
